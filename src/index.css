@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ULTIMATE FUSION SYSTEM */
+
+  /* Palette - FROM VERSION 3 (Anthropic + UI/UX Pro) */
+  --color-primary: #7C3AED;
+  --color-secondary: #A78BFA;
+  --color-gold: #FFD700;
+  --color-gold-dark: #CA8A04;
+  --color-background: #0F0F23;
+  --color-surface: #1a0f2e;
+  --color-text: #E2E8F0;
+  --color-text-muted: #94A3B8;
+
+  /* Fluid Spacing - FROM VERSION 4 (Gemini Mixed) */
+  --space-unit: clamp(0.25rem, 1vw, 0.5rem);
+  --space-xs: calc(var(--space-unit) * 2);
+  --space-sm: calc(var(--space-unit) * 4);
+  --space-md: calc(var(--space-unit) * 6);
+  --space-lg: calc(var(--space-unit) * 8);
+  --space-xl: calc(var(--space-unit) * 12);
+
+  /* Typography - FROM VERSION 3 */
+  --font-display: 'Cinzel Decorative', serif;
+  /* The Soul */
+  --font-heading: 'Cormorant Garamond', 'Noto Serif TC', serif;
+  --font-body: 'Montserrat', 'Noto Sans TC', sans-serif;
+
+  /* Glassmorphism - Hybrid */
+  --glass-bg: rgba(26, 15, 46, 0.65);
+  --glass-border: rgba(255, 215, 0, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(124, 58, 237, 0.2);
+
+  /* Easing */
+  --ease-elastic: cubic-bezier(0.5, 1.5, 0.5, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Atmospheric Background - FROM VERSION 3 (Mystical) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #050510 0%, #1a0f2e 50%, #2d1b4e 100%);
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    filter: blur(10px);
+  }
+
+  50% {
+    opacity: 0.8;
+    filter: blur(15px);
+  }
+}
